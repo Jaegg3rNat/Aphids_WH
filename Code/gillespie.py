@@ -221,7 +221,7 @@ beta = 1/(5*24) #death rate of mummies
 eps = float(sys.argv[1])                 # Sugar Longevity delay
 m0 = 1/(30)        #wasps base mortality
 GAMMA_CRITICAL =  m0/K   #Critical attack rate
-gamma = (GAMMA_CRITICAL )*100
+gamma = (GAMMA_CRITICAL )*90
 
 delta = 1/(30+ eps)
 sigma = 1/(45+ eps)
@@ -246,9 +246,9 @@ params = {"A0": A0,
               "H0": H0,
               }
 
-for i, gamma2 in enumerate(gamma_list):
+for i, gamma2 in enumerate(gamma_list[int(sys.argv[2]):]):
     p1,p2,p3, mean ,stde = compute_data(gamma2)
     # print(p1)
 
-    filepath = f'Phase_Diagram/eps_{eps:.2f}/gammah_{gammah[i]:.3f}/data.h5'
-    save_run_hdf5(filepath,eps, gammah[i], mean, stde, (p1,p2,p3), t_grid,params)
+    filepath = f'Phase_Diagram90/eps_{eps:.2f}/gammah_{gammah[i+int(sys.argv[2])]:.3f}/data.h5'
+    save_run_hdf5(filepath,eps, gammah[i+int(sys.argv[2])], mean, stde, (p1,p2,p3), t_grid,params)
