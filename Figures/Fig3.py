@@ -14,18 +14,17 @@ rc('text', usetex=True)
 # -----------------------
 r = 0.345/24
 K = 3000
-betaH = 1/45
-betaW = 1/30
-
+betaW = 1/(30+20)
 betaM = 1/(5*24)
-gamma  = 0.1* betaW/ K
-gammaH =400 *gamma
+gamma_critico  =  betaW/ K
 c3 = betaW/r
 c2 = betaM/r
+
+
+betaH = 1/(45+20)
 c4 =betaH/r
 
-c1 = 80*gamma * K /r
-c5 =  gammaH *K/r
+
 
 # -----------------------
 # Initial condition for trajectory
@@ -39,22 +38,34 @@ print(f'c3 = {c3}')
 # -----------------------
 # Vector field
 # -----------------------
-def fa(x,z,c1):
+# def fa(x,z,c1):
+#     return x* (1-x) -c1 * x* z
+#
+# def fw(z,m,c2,c3):
+#     return c2 * m - c3* z
+# (c2* c4)/c5 - c3* w
+# def fh(h,m,c4,c5):
+#     return c5 *h* m - c4* h
+#
+# def fm(x,z,h,m,c1,c2,c5):
+#     return c1 *x *z  -c2 *m -c5 *m *h
+# def vector_field(t, state):
+#     x, z ,h ,m= state
+#     return [fa(x,z,c1), fw(z,m,c2,c3), fh(h,m,c4,c5),fm(x,z,h,m,c1,c2,c5)]
+# def stop_event(t, y):
+#     x, z,h ,m= y
+#     return z - 0.00001  # trigger when x = 0.001
+
+def f(x, z,c1):
     return x* (1-x) -c1 * x* z
 
-def fw(z,m,c2,c3):
-    return c2 * m - c3* z
-
-def fh(h,m,c4,c5):
-    return c5 *h* m - c4* h
-
-def fm(x,z,h,m,c1,c2,c5):
-    return c1 *x *z  -c2 *m -c5 *m *h
+def g(x, z,c1):
+    return (c1 *x* z)/(c2 + c5 *100/3000) - c3* z
 def vector_field(t, state):
-    x, z ,h ,m= state
-    return [fa(x,z,c1), fw(z,m,c2,c3), fh(h,m,c4,c5),fm(x,z,h,m,c1,c2,c5)]
+    x, z = state
+    return [f(x, z,c1), g(x, z,c1)]
 def stop_event(t, y):
-    x, z,h ,m= y
+    x, z = y
     return z - 0.00001  # trigger when x = 0.001
 
 stop_event.terminal = True   # stop integration when event occurs
@@ -83,69 +94,65 @@ ax3 = subfigs[2].subplots(1,1)
 
 # Grid
 # -----------------------
-x = np.linspace(-0.5, 1.2, 5000)
-z = np.linspace(0,10, 1000)
-m = np.linspace(0,10, 1000)
-X, Z ,M= np.meshgrid(x, z,m)
+x = np.linspace(-0.01, 1.2, 500)
+z = np.linspace(0,1, 500)
+m = np.linspace(0,1, 500)
+X, Z = np.meshgrid(x, z)
 
 def field(X,Z,c1):
-    Fx = fa(X, Z,c1)
-    Gz = fw(Z,M,c2,c3)
+    Fx = f(X, Z,c1)
+    Gz = g(X, Z,c1)
     return Fx, Gz
 
-
+gamma = 10* gamma_critico
+c1 = gamma * K /r
+gammaH = 0.01*gamma
+c5 =  gammaH *K/r
 Fx, Gz = field(X,Z,c1)
 ax1.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
-# t_span = [0, 100]  # integration time
-# sol = solve_ivp(vector_field, t_span, [x0, z0], t_eval=np.linspace(t_span[0], t_span[1], 10000))
-# # Trajectory
-# ax1.plot(sol.y[0], sol.y[1], 'k-', lw=1, label=f"Trajectory from ({x0},{z0})")
-# ax1.set_ylim(-0.01,0.4)
-# ax1.set_xlim(-0.05,1.2)
-# ax1.plot(1,0, 'ro', label=r'$E_1$')
-# ax1.plot(0,0, 'bo', label=r'$E_0$')
-# ax1.plot(x0,z0, 's', color = 'm',mfc = 'none', label='Initial condition')
+t_span = [0, 100]  # integration time
+sol = solve_ivp(vector_field, t_span, [x0, z0], t_eval=np.linspace(t_span[0], t_span[1], 10000))
+# Trajectory
+ax1.plot(sol.y[0], sol.y[1], 'k-', lw=1, label=f"Trajectory from ({x0},{z0})")
+ax1.set_ylim(-0.01,0.4)
+ax1.set_xlim(-0.05,1.2)
+ax1.plot(1,0, 'ro', label=r'$E_1$')
+ax1.plot(0,0, 'bo', label=r'$E_0$')
+ax1.plot(x0,z0, 's', color = 'm',mfc = 'none', label='Initial condition')
 #
 #
 # # # -----------------------
-# c1 = 25*gamma * K /r
-#
-# xp = c3/c1
-# zp =  (c1-c3) / (c1**2 )
-#
-# print(f'c1 = {c1}')
-# Fx, Gz = field(X,Z,c1)
-# ax2.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
-# t_span = [0, 100]  # integration time
-# sol = solve_ivp(vector_field, t_span, [x0, z0], t_eval=np.linspace(t_span[0], t_span[1], 10000))
-# # Trajectory
-# ax2.plot(sol.y[0], sol.y[1], 'k-', lw=1, label=f"Trajectory from ({x0},{z0})")
-# line2, = ax2.plot(1,0, 'ro', label=r'$E_1$')
-# line1, = ax2.plot(0,0, 'bo', label=r'$E_0$')
-# line3, = ax2.plot(xp,zp, '^',color= 'limegreen', label=r'$E_2$')
-# ax2.set_ylim(-0.02,0.6)
-# ax2.set_xlim(-0.05,1.2)
-# line4, = ax2.plot(x0,z0, 's', color = 'm',mfc = 'none', label=f'Initial Condition')
+gamma = 10* gamma_critico
+c1 = gamma * K /r
+gammaH = gamma
+c5 =  1*gammaH *K/r
+Fx, Gz = field(X,Z,c1)
+ax2.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
+t_span = [0, 100]  # integration time
+sol = solve_ivp(vector_field, t_span, [x0, z0], t_eval=np.linspace(t_span[0], t_span[1], 10000))
+# Trajectory
+ax2.plot(sol.y[0], sol.y[1], 'k-', lw=1, label=f"Trajectory from ({x0},{z0})")
+ax2.set_ylim(-0.01,0.4)
+ax2.set_xlim(-0.05,1.2)
+ax2.plot(1,0, 'ro', label=r'$E_1$')
+ax2.plot(0,0, 'bo', label=r'$E_0$')
+ax2.plot(x0,z0, 's', color = 'm',mfc = 'none', label='Initial condition')
 # # # -----------------------
-#
-#
-#
-# c1 = 100*gamma * K /r
-# xp = c3/c1
-# zp =  (c1-c3) / (c1**2 )
-# print(f'c1 = {c1}')
-# Fx, Gz = field(X,Z,c1)
-# ax3.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
-# t_span = [0, 100]  # integration time
-# sol = solve_ivp(vector_field, t_span, [x0, z0], t_eval=np.linspace(t_span[0], t_span[1], 100000),events=stop_event)
-# # Trajectory
-# line5, =  ax3.plot(sol.y[0], sol.y[1], 'k-', lw=1, label=f"Trajectory")
-# ax3.plot(1,0, 'ro', label=r'$E_1$')
-# ax3.plot(0,0, 'bo', label=r'$E_0$')
-# ax3.plot(xp,zp, '^',color= 'limegreen', label=r'$E_2$')
-# ax3.set_ylim(-0.02,0.7)
-# ax3.set_xlim(-0.05,1.2)
-# ax3.plot(x0,z0, 's', color = 'm',mfc = 'none', label='Initial condition')
+gamma = 10* gamma_critico
+c1 = gamma * K /r
+gammaH = 20*gamma
+c5 =  gammaH *K/r
+Fx, Gz = field(X,Z,c1)
+ax3.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
+t_span = [0, 100]  # integration time
+sol = solve_ivp(vector_field, t_span, [x0, z0], t_eval=np.linspace(t_span[0], t_span[1], 10000))
+# Trajectory
+ax3.plot(sol.y[0], sol.y[1], 'k-', lw=1, label=f"Trajectory from ({x0},{z0})")
+ax3.set_ylim(-0.01,0.4)
+ax3.set_xlim(-0.05,1.2)
+ax3.plot(1,0, 'ro', label=r'$E_1$')
+ax3.plot(0,0, 'bo', label=r'$E_0$')
+ax3.plot(x0,z0, 's', color = 'm',mfc = 'none', label='Initial condition')
 #
 #
 #

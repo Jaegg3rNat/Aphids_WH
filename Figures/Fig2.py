@@ -16,7 +16,7 @@ r = 0.345/24
 K = 3000
 betaW = 1/30
 betaM = 1/(5*24)
-gamma  = 0.1* betaW/ K
+gamma_critico  =  betaW/ K
 c3 = betaW/r
 c2 = betaM/r
 # -----------------------
@@ -65,8 +65,10 @@ def field(X,Z,c1):
     Gz = g(X, Z,c1)
     return Fx, Gz
 
-c1 = 1*gamma * K /r
+gamma = 0.9 * gamma_critico
+c1 = gamma * K /r
 print(f'c1 = {c1}')
+ax1.set_title(f'$c_1 = {c1:.2f};\quad c_3 = {c3:.2f}$', fontsize=12)
 Fx, Gz = field(X,Z,c1)
 ax1.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
 t_span = [0, 100]  # integration time
@@ -81,12 +83,15 @@ ax1.plot(x0,z0, 's', color = 'm',mfc = 'none', label='Initial condition')
 
 
 # # -----------------------
-c1 = 25*gamma * K /r
+gamma = 2 * gamma_critico
+c1 = gamma * K /r
 
 xp = c3/c1
 zp =  (c1-c3) / (c1**2 )
 
 print(f'c1 = {c1}')
+
+ax2.set_title(f'$c_1 = {c1:.2f};\quad c_3 = {c3:.2f}$', fontsize=12)
 Fx, Gz = field(X,Z,c1)
 ax2.streamplot(X, Z, Fx, Gz, density=1.5, linewidth=0.5, arrowsize=1, color = 'orange')
 t_span = [0, 100]  # integration time
@@ -103,7 +108,8 @@ line4, = ax2.plot(x0,z0, 's', color = 'm',mfc = 'none', label=f'Initial Conditio
 
 
 
-c1 = 100*gamma * K /r
+gamma = 100 * gamma_critico
+c1 = gamma * K /r
 xp = c3/c1
 zp =  (c1-c3) / (c1**2 )
 print(f'c1 = {c1}')
@@ -128,9 +134,8 @@ ax1.set_xlabel(r'Normalized Aphid population, $a(t)$',fontsize= 12)
 ax2.set_xlabel(r'Normalized Aphid population, $a(t)$',fontsize= 12)
 ax3.set_xlabel(r'Normalized Aphid population, $a(t)$',fontsize= 12)
 
-ax1.set_title(r'$c_1 = 0.23;\quad c_3 = 2.31$', fontsize=12)
-ax2.set_title(r'$c_1 = 5.79;\quad c_3 = 2.31$', fontsize=12)
-ax3.set_title(r'$c_1 = 23.18;\quad c_3 = 2.31$', fontsize=12)
+
+ax3.set_title(f'$c_1 = {c1:.2f};\quad c_3 = {c3:.2f}$', fontsize=12)
 
 
 # After creating your plots...

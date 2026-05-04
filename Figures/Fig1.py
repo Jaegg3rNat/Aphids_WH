@@ -62,6 +62,7 @@ def collect_rho_dataset2(mu_values):
     data = []
     base_folder = "../Data/Phase_Diagram"
 
+
     for mu in mu_values:
         eps_path = f"{base_folder}/eps_{mu:.2f}"
 

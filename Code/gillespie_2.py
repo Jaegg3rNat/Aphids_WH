@@ -1,5 +1,5 @@
 '''
- CODE VERSION _v3.00.00
+ CODE VERSION _v3.02.00
 '''
 # -*- coding: utf-8 -*-
 
@@ -12,7 +12,7 @@ import h5py
 import os
 
 
-def RUN_POPULATION(A, M, W, H ,t , tmax ):
+def RUN_POPULATION(A, M, W, H ,t , tmax ,gamma,gammah):
     history = []
     while t < tmax:
 
@@ -21,7 +21,7 @@ def RUN_POPULATION(A, M, W, H ,t , tmax ):
             r * A * (A - 1) / K,  # competition
             gamma * A * W,  # infection
             beta * M,  # M -> W
-            gamma2 * H * M,  # H consumes M
+            gammah * H * M,  # H consumes M
             # gamma2 * M,
             delta * W,  # W decay
             sigma * H  # H death
@@ -87,19 +87,20 @@ def interpolate_run(history, t_grid):
         fH(t_grid)
     ])
 
-def compute_data(gamma2):
+def compute_data(gamma,gammah):
     # Run multiple simulations
 
 
 
     all_runs = []
     extinct_A = 0
-    coexist = 0
-    A_only = 0
+    coexist_full = 0
+    coexist_partial = 0
+    outbreak = 0
 
     n_runs = 2000
     for _ in tqdm(range(n_runs)):
-        history = RUN_POPULATION(A0, M0, W0, H0, 0, tmax)
+        history = RUN_POPULATION(A0, M0, W0, H0, 0, tmax,gamma,gammah)
 
         # Skip empty runs early
         if len(history) == 0:
@@ -108,19 +109,27 @@ def compute_data(gamma2):
         # --- Interpolation ---
         interp_data = interpolate_run(history, t_grid)
 
-
-
         all_runs.append(interp_data)
 
         # --- Final state classification ---
         A, M, W, H = history[-1][1:]
 
         if A == 0:
+            # Overexploitation: Aphids are gone.
             extinct_A += 1
-        elif A > 0 and W > 0 and H > 0:
-            coexist += 1
+
+        elif (W > 0 or M > 0):
+            # Coexistence: Primary parasitoids are still present (as adults or mummies).
+            # You can further sub-divide this if you want to track if H survived.
+            if H > 0:
+                coexist_full += 1  # All three levels
+            else:
+                coexist_partial += 1  # Only Aphids and Primaries
+
         elif A > 0 and W == 0 and M == 0:
-            A_only += 1
+            # Outbreak: Aphids survive, but all primary parasitoid stages are extinct.
+            # (Note: If W and M are 0, H will eventually die anyway as it has no hosts)
+            outbreak += 1
 
     # --- Convert to array safely ---
     all_runs_array = np.stack(all_runs)
@@ -172,19 +181,17 @@ def compute_data(gamma2):
     # print("Coexistence:", coexist / n_runs)
     # print("A survives, W extinct:", A_only / n_runs)
 
-    return extinct_A / n_runs, coexist / n_runs, A_only / n_runs , mean_data, sem_data
+    return extinct_A / n_runs, coexist_partial / n_runs,coexist_full / n_runs, outbreak / n_runs , mean_data, sem_data
 '''' 
 ========================================================================================================================
 '''
-
-
-def save_run_hdf5(filename, eps, gamma2, mean_data, sem_data, probs, t_grid,params):
+def save_run_hdf5(filename, eps,gamma, gammah, mean_data, sem_data, probs, t_grid,params):
     # 1. Ensure the directory FOR THE FILE exists
     file_dir = os.path.dirname(filename)
     if file_dir and not os.path.exists(file_dir):
         os.makedirs(file_dir)
     # 2. Define the INTERNAL HDF5 path
-    group_path = f"eps_{eps:.2f}/gammah_{gamma2:.3f}"
+    group_path = f"eps_{eps:.2f}/gammah_{gammah:.2f}_gamma_{gamma:.2f}"
     with h5py.File(filename, 'a') as f:
         # require_group automatically creates parent groups inside the HDF5 file
         grp = f.require_group(group_path)
@@ -207,7 +214,6 @@ def save_run_hdf5(filename, eps, gamma2, mean_data, sem_data, probs, t_grid,para
         f.close()
 
     print(f"Successfully saved to {filename} at {group_path}")
-
 '''' 
 =============================================================
 =============================================================
@@ -220,12 +226,12 @@ beta = 1/(5*24) #death rate of mummies
 
 eps = float(sys.argv[1])                 # Sugar Longevity delay
 m0 = 1/(30)        #wasps base mortality
-GAMMA_CRITICAL =  m0/K   #Critical attack rate
+GAMMA_CRITICAL =  m0/K   #Critical attack rate for coexistence in the deterministic model
 
 delta = 1/(30+ eps)
 sigma = 1/(45+ eps)
 
-values = np.linspace(0, 1, 100)
+values = np.linspace(0, 1.4, 140)
 gamma_list = ( values* GAMMA_CRITICAL*100).tolist()
 
 
@@ -233,7 +239,7 @@ t = 0
 tmax = int(16*24*7)
 t_grid = np.linspace(0, tmax, 500)
 
-A0, M0, W0, H0 = 2500, 90, 60, 0
+A0, M0, W0, H0 = 2500, 90, 60, 7
 '''' 
 =============================================================
 =============================================================
@@ -246,9 +252,12 @@ params = {"A0": A0,
               }
 
 for i, gamma in enumerate(gamma_list[int(sys.argv[2]):]):
-    gamma2 =0
-    p1,p2,p3, mean ,stde = compute_data(gamma2)
-    # print(p1)
+    gammah =  gamma #0 *GAMMA_CRITICAL
+    p1,p2,p3,p4, mean ,stde = compute_data(gamma,gammah)
+    # print(p1, p2, p3)
+    # plt.plot(t_grid, mean[0], label='A')
+    # plt.show()
 
-    filepath = f'Phase_DiagramG_sweepH0/eps_{eps:.2f}/gammah_{values[i+int(sys.argv[2])]:.3f}/data.h5'
-    save_run_hdf5(filepath,eps, values[i+int(sys.argv[2])], mean, stde, (p1,p2,p3), t_grid,params)
+
+    filepath = f'Phase_DiagramG_sweepH/eps_{eps:.2f}/gammah_{gammah:.2f}_gamma_{values[i+int(sys.argv[2])]:.2f}/data.h5'
+    save_run_hdf5(filepath,eps, values[i+int(sys.argv[2])],gammah, mean, stde, (p1,p2,p3,p4), t_grid,params)
