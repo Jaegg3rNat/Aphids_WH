@@ -18,9 +18,7 @@ This project contains the scripts used to generate and visualize the results pre
 
 --------------------
 
-## Softwares used 
-
-## Software 
+## Softwares used
 
 [![Python Version](https://img.shields.io/badge/Python-3.6%2B-FFD43B?logo=python&logoColor=black)](https://www.python.org/)
 [![Jupyter Notebook](https://img.shields.io/badge/JupyterNotebook-7.5+-F37726?logo=jupyter&logoColor=white)](https://jupyter.org/)
