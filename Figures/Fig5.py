@@ -88,6 +88,7 @@ fig, (ax1,ax2) = plt.subplots(1, 2,figsize = (9,3.2), constrained_layout=True,dp
 # colors = ['#ffe393', 'lightblue', '#ab3e8f', '#d3a5ff']
 # colors = ['#056875','#50C2E5','#D46600','#C9495E']
 colors = ['#EFCBA2','#FFB6C1','#ab3e8f','#50C2E5']
+colors = ['#E3D5B8','#3E5C9A','#8EA786','#C96B5C']
 cmap = ListedColormap(colors)
 bounds = [-0.5, 0.5, 1.5, 2.5, 3.5]  # 4 regions
 norm = BoundaryNorm(bounds, cmap.N)
@@ -142,10 +143,10 @@ interp_rhos = np.stack(interp_rhos, axis=0)     # shape (4, fine_Ny, fine_Nx)
 phase_fine = np.argmax(interp_rhos, axis=0)     # integer 0..3
 
 # 4. Plot smooth contours at the boundaries (0.5, 1.5, 2.5)
-ax1.contour(GAMMA, EPS, phase_fine,
-            levels=[0.5, 1.5, 2.5],
-            colors='black',        # or e.g. ['white','white','white']
-            linewidths=1.5)
+# ax1.contour(GAMMA, EPS, phase_fine,
+#             levels=[0.5, 1.5, 2.5],
+#             colors='black',        # or e.g. ['white','white','white']
+#             linewidths=1.5)
 #########################################################################
 #########################################################################
 
@@ -206,10 +207,10 @@ interp_rhos = np.stack(interp_rhos, axis=0)     # shape (4, fine_Ny, fine_Nx)
 phase_fine = np.argmax(interp_rhos, axis=0)     # integer 0..3
 
 # 4. Plot smooth contours at the boundaries (0.5, 1.5, 2.5)
-ax2.contour(GAMMA, EPS, phase_fine,
-            levels=[0.5, 1.5, 2.5],
-            colors='black',        # or e.g. ['white','white','white']
-            linewidths=1.5)
+# ax2.contour(GAMMA, EPS, phase_fine,
+#             levels=[0.5, 1.5, 2.5],
+#             colors='black',        # or e.g. ['white','white','white']
+#             linewidths=1.5)
 #########################################################################
 #########################################################################
 
@@ -220,7 +221,7 @@ ax2.set_xlabel(r'Effective attack rate, $\gamma/100\gamma_c$',fontsize=14)
 
 
 target = np.array([0.7,0.3])
-tolerance = 0.1
+tolerance = 0.05
 
 def find_matching_region(data):
     region = []
@@ -247,10 +248,10 @@ def find_matching_region2(data):
 region = find_matching_region2(data2)
 mu_val = [r[0] for r in region]
 gamma_val = [r[1] for r in region]
-line1 = ax2.scatter( gamma_val,mu_val,marker ='s',  color='red', label='MixPrimary',alpha =0.6)
+line1 = ax2.scatter( gamma_val,mu_val,marker ='s',  color='red', label='CabbageHyper',alpha =0.6)
 
 target = np.array([0.5, 0.2, 0.3])
-tolerance = 0.1
+tolerance = 0.05
 region = find_matching_region(data2)
 mu_val = [r[0] for r in region]
 gamma_val = [r[1] for r in region]
