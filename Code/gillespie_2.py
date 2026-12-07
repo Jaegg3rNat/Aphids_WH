@@ -1,5 +1,5 @@
 '''
- CODE VERSION _v3.02.00
+ CODE VERSION _v2.02.00
 '''
 # -*- coding: utf-8 -*-
 
@@ -220,26 +220,30 @@ def save_run_hdf5(filename, eps,gamma, gammah, mean_data, sem_data, probs, t_gri
 =============================================================
 '''
 #Global Biological Parameters
-r = 0.314/24            # Aphid reproduction rate (1 per week)
-K = 3000                # Carrying capacity of the Aphids
-beta = 1/(5*24) #death rate of mummies
+r = 0.345            # Aphid reproduction rate (1 per week)
+K = 3500                # Carrying capacity of the Aphids
+beta = 1/(6) #death rate of mummies
 
-eps = float(sys.argv[1])                 # Sugar Longevity delay
-m0 = 1/(30)        #wasps base mortality
+eps = 0#float(sys.argv[1])                 # Sugar Longevity delay
+m0 = 1/(2)        #wasps base mortality
 GAMMA_CRITICAL =  m0/K   #Critical attack rate for coexistence in the deterministic model
 
-delta = 1/(30+ eps)
-sigma = 1/(45+ eps)
+print(GAMMA_CRITICAL)
+print(GAMMA_CRITICAL*100)
+
+delta = 1/(1+ eps)
+sigma = 1/(2+ eps)
 
 values = np.linspace(0, 1.4, 140)
 gamma_list = ( values* GAMMA_CRITICAL*100).tolist()
+print(gamma_list)
 
 
 t = 0
-tmax = int(16*24*7)
+tmax = int(16*7)
 t_grid = np.linspace(0, tmax, 500)
 
-A0, M0, W0, H0 = 2500, 90, 60, 7
+A0, M0, W0, H0 = 2500, 70, 30, 6
 '''' 
 =============================================================
 =============================================================
@@ -251,7 +255,8 @@ params = {"A0": A0,
               "H0": H0,
               }
 
-for i, gamma in enumerate(gamma_list[int(sys.argv[2]):]):
+# for i, gamma in enumerate(gamma_list[int(sys.argv[2]):]):
+for i, gamma in enumerate(gamma_list[2:]):
     gammah =  gamma #0 *GAMMA_CRITICAL
     p1,p2,p3,p4, mean ,stde = compute_data(gamma,gammah)
     # print(p1, p2, p3)
@@ -259,5 +264,5 @@ for i, gamma in enumerate(gamma_list[int(sys.argv[2]):]):
     # plt.show()
 
 
-    filepath = f'Phase_DiagramG_sweepH/eps_{eps:.2f}/gammah_{gammah:.2f}_gamma_{values[i+int(sys.argv[2])]:.2f}/data.h5'
-    save_run_hdf5(filepath,eps, values[i+int(sys.argv[2])],gammah, mean, stde, (p1,p2,p3,p4), t_grid,params)
+    # filepath = f'Phase_DiagramG_sweepH/eps_{eps:.2f}/gammah_{gammah:.2f}_gamma_{values[i+int(sys.argv[2])]:.2f}/data.h5'
+    # save_run_hdf5(filepath,eps, values[i+int(sys.argv[2])],gammah, mean, stde, (p1,p2,p3,p4), t_grid,params)
