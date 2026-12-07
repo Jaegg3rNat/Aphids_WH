@@ -111,6 +111,7 @@ If `model = cabbage` the initial condition set the no Hypers environment sweep.
 
 ### Figures
 
+
 The figures of the Supplemantary Material and the main text are generated once the output `.h5` file is created.
 
 #### Extras
