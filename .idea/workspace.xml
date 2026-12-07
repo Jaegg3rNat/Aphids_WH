@@ -5,10 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5c80d860-de3b-4282-8cc4-3ca988f7801c" name="Changes" comment="Code update">
-      <change beforePath="$PROJECT_DIR$/Code/gillespie.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Code/gillespie_3.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Code/gillespie_4.2.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Code/gillespie_4.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReadMe.md" beforeDir="false" afterPath="$PROJECT_DIR$/ReadMe.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -295,7 +293,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796673212583</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Code update">
+      <option name="closed" value="true" />
+      <created>1796673249015</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796673249015</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Code update">
+      <option name="closed" value="true" />
+      <created>1796673358303</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796673358303</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">

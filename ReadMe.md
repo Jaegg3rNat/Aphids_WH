@@ -54,19 +54,17 @@ pip install numpy==2.4.4 scipy==1.17.1 matplotlib==3.10.8 tqdm==4.67.3 h5py==3.1
 -->
 
 
-
 ## Authorship
 
-#### Authors:
-
-- Gabriele Bolletta 
-- Nathan O. Silvano (maintainer)
-- Nikitas Kyriakidis
-- Enric Frago
-- Nina X. Zhang
-- Felix J.J.A. Bianchi
-- Erik H. Poelman
-
+| Author | ORCID |
+| :--- | :--- |
+| **Gabriele Bolletta** | [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--9767--3395-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-9767-3395) |
+| **Nathan O. Silvano** *(maintainer)* | [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--9385--4459-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-9385-4459) |
+| **Nikitas Kyriakidis** | [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--1873--1122-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0001-1873-1122) |
+| **Enric Frago** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--8817--1303-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-8817-1303) |
+| **Nina X. Zhang** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--5002--6223-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5002-6223) |
+| **Felix J.J.A. Bianchi** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--5947--9405-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5947-9405) |
+| **Erik H. Poelman** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--3285--613X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0003-3285-613X) |
 
 
 ## Acknowledgments
@@ -113,6 +111,8 @@ If `model = cabbage` the initial condition set the no Hypers environment sweep.
 
 
 The figures of the Supplemantary Material and the main text are generated once the output `.h5` file is created.
+
+To generate the figures, the only requirement is to specify the path to where the `NAME.h5` file is located.
 
 #### Extras
 The `Code` folder contains two files:
