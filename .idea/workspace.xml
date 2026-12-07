@@ -5,21 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5c80d860-de3b-4282-8cc4-3ca988f7801c" name="Changes" comment="Code update">
-      <change afterPath="$PROJECT_DIR$/Code/gillespie_3.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Code/gillespie_4.2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Code/gillespie_4.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Figures/Fig1_v3.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Figures/Fig6_sm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Code/Analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/Code/Analysis.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Code/gillespie_2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Code/gillespie_2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Fig1.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Fig1_v2.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Fig2.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Fig3.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Fig4.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Fig5.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReadMe.md" beforeDir="false" afterPath="$PROJECT_DIR$/ReadMe.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Code/gillespie.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Code/gillespie_3.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Code/gillespie_4.2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Code/gillespie_4.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -290,7 +279,23 @@
       <option name="project" value="LOCAL" />
       <updated>1779274118185</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Code update">
+      <option name="closed" value="true" />
+      <created>1796672950088</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796672950088</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Code update">
+      <option name="closed" value="true" />
+      <created>1796673212583</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796673212583</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -298,22 +303,6 @@
     <MESSAGE value="Update of figures and codes" />
     <MESSAGE value="Code update" />
     <option name="LAST_COMMIT_MESSAGE" value="Code update" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/Code/gillespie_3.py</url>
-          <line>248</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/Code/gillespie_3.py</url>
-          <line>272</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
