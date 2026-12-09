@@ -4,8 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5c80d860-de3b-4282-8cc4-3ca988f7801c" name="Changes" comment="Code update">
+    <list default="true" id="5c80d860-de3b-4282-8cc4-3ca988f7801c" name="Changes" comment="R pack">
+      <change afterPath="$PROJECT_DIR$/Figure/Fig_4.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Figure/Fig_5.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Figure/Fig_S1.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Figure/Fig_S3.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Code/gillespie_4.3.py" beforeDir="false" afterPath="$PROJECT_DIR$/Code/gillespie_4.3.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Figures/Fig1_v3.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Figures/Fig2_v2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Figures/Fig5_v3.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Figures/Fig6_sm.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/ReadMe.md" beforeDir="false" afterPath="$PROJECT_DIR$/ReadMe.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -23,6 +32,7 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -44,39 +54,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.Fig1.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig1_v2.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig1_v3.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig2.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig2_v2.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig3.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig4.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig5.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig5_v3.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Fig6_sm.executor&quot;: &quot;Run&quot;,
-    &quot;Python.figtes.executor&quot;: &quot;Run&quot;,
-    &quot;Python.figure test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.gillespie_2.executor&quot;: &quot;Run&quot;,
-    &quot;Python.gillespie_3.executor&quot;: &quot;Run&quot;,
-    &quot;Python.gillespie_4.2.executor&quot;: &quot;Run&quot;,
-    &quot;Python.gillespie_4.3.executor&quot;: &quot;Run&quot;,
-    &quot;Python.gillespie_4.executor&quot;: &quot;Run&quot;,
-    &quot;Python.tes4.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test2.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test3.executor&quot;: &quot;Run&quot;,
-    &quot;Python.tet5.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;full.screen.before.presentation.mode&quot;: &quot;false&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Nathan/Documents/GitHub/Aphids_WH/Draft/V1&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Fig1.executor": "Run",
+    "Python.Fig1_v2.executor": "Run",
+    "Python.Fig1_v3.executor": "Run",
+    "Python.Fig2.executor": "Run",
+    "Python.Fig2_v2.executor": "Run",
+    "Python.Fig3.executor": "Run",
+    "Python.Fig4.executor": "Run",
+    "Python.Fig5.executor": "Run",
+    "Python.Fig5_v3.executor": "Run",
+    "Python.Fig6_sm.executor": "Run",
+    "Python.Fig_4.executor": "Run",
+    "Python.figtes.executor": "Run",
+    "Python.figure test.executor": "Run",
+    "Python.gillespie_2.executor": "Run",
+    "Python.gillespie_3.executor": "Run",
+    "Python.gillespie_4.2.executor": "Run",
+    "Python.gillespie_4.3.executor": "Run",
+    "Python.gillespie_4.executor": "Run",
+    "Python.tes4.executor": "Run",
+    "Python.test test.executor": "Run",
+    "Python.test.executor": "Run",
+    "Python.test2.executor": "Run",
+    "Python.test3.executor": "Run",
+    "Python.tet5.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "full.screen.before.presentation.mode": "false",
+    "last_opened_file_path": "C:/Users/Nathan/Documents/GitHub/Aphids_WH/Draft/V1"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Nathan\Documents\GitHub\Aphids_WH\Draft\V1" />
@@ -85,7 +96,7 @@
       <recent name="C:\Users\Nathan\Documents\GitHub\Aphids_WH\Data" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.Fig6_sm">
+  <component name="RunManager" selected="Python.Fig_4">
     <configuration name="Fig1_v3" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="Aphids_WH" />
       <option name="ENV_FILES" value="" />
@@ -174,7 +185,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="gillespie_4.3" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="Fig_4" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="Aphids_WH" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -183,11 +194,11 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Code" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Figure" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Code/gillespie_4.3.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Figure/Fig_4.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -198,11 +209,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.Fig_4" />
+        <item itemvalue="Python.Fig1_v3" />
         <item itemvalue="Python.Fig6_sm" />
         <item itemvalue="Python.Fig2_v2" />
-        <item itemvalue="Python.Fig1_v3" />
         <item itemvalue="Python.Fig5_v3" />
-        <item itemvalue="Python.gillespie_4.3" />
       </list>
     </recent_temporary>
   </component>
@@ -312,11 +323,23 @@
     <option name="localTasksCounter" value="12" />
     <servers />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Create Folder" />
     <MESSAGE value="Update of figures and codes" />
     <MESSAGE value="Code update" />
-    <option name="LAST_COMMIT_MESSAGE" value="Code update" />
+    <MESSAGE value="R pack" />
+    <option name="LAST_COMMIT_MESSAGE" value="R pack" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

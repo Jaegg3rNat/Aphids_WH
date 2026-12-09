@@ -88,7 +88,7 @@ BIOLOGICAL_GAMMA = 1.81e-3#1.0*5.2e-5 * 24   # attack rate per wasp per aphid (d
 
 GAMMA_CRITICAL = BETA_P0 / K       # critical attack rate at eps = 0 (reporting only)
 
-kappa =  1.0
+kappa =  0.75
 
 tmax = 22 * 7                    # 16 weeks, in days
 t_grid = np.linspace(0, tmax, 500)

@@ -27,7 +27,7 @@ def print_hdf5_contents(file_path):
 
 def data_to_plot(filename):
     # 1. Path to your data file
-    filename = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
+    filename1 = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 
     eps_list = []
     fa_list = []
@@ -36,7 +36,8 @@ def data_to_plot(filename):
     p4_vals = []
 
     # 2. Extract values from HDF5 file
-    with h5py.File(filename, 'r') as f:
+    with h5py.File(filename1, 'r') as f:
+
       for eps_key in f.keys():
         eps_val = float(eps_key.replace('eps_', ''))
 
@@ -118,7 +119,7 @@ ax8 = axes[2, 1]
 
 
 
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.65_cabbagedata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_cabbagedata_0_2400_V2')
 
 
 
@@ -279,7 +280,7 @@ ax9.axhline(y=1, color='black', linestyle='--', lw=0.8)
 
 
 # Assuming reading from a standard HDF5 file:
-filename = 'mixdata_0_2400'
+filename = '0.75_mixdata_0_2400_V2'
 path = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 with h5py.File(path, 'r') as f:
     # Specify your parameter values based on the path: eps_0.100/fa_0.0500/mean
@@ -330,12 +331,12 @@ if H_sem is not None:
   )
 #
 #
-filename = 'mixdata_0_2400'
+filename = '0.75_mixdata_0_2400_V2'
 path = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 with h5py.File(path, 'r') as f:
     # Specify your parameter values based on the path: eps_0.100/fa_0.0500/mean
 
-    group_path = 'eps_5.308/fa_1.0458/'
+    group_path = 'eps_4.231/fa_1.0458/'
 
     # print_hdf5_contents(path)
     t_grid = np.array(f['t_grid']) if 't_grid' in f else np.arange(500)
@@ -380,12 +381,12 @@ if H_sem is not None:
 
 #
 #
-filename = 'mixdata_0_2400'
+filename = '0.75_mixdata_0_2400_V2'
 path = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 with h5py.File(path, 'r') as f:
     # Specify your parameter values based on the path: eps_0.100/fa_0.0500/mean
 
-    group_path = 'eps_2.256/fa_1.8424/'
+    group_path = 'eps_2.256/fa_1.2847/'
 
     # print_hdf5_contents(path)
     t_grid = np.array(f['t_grid']) if 't_grid' in f else np.arange(500)
