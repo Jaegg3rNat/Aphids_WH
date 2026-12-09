@@ -97,7 +97,7 @@ model = 'mix'
 
 if model == "cabbage":
     A0, M0, P0, H0 ,I0= 3511, 114, 70, 0, 0
-else : A0, M0, P0, H0 ,I0  = 2514, 123, 65, 11, 2
+else : A0, M0, P0, H0 ,I0  = 2514, 123, 65, 11, 0
                               # no hyperparasitised mummies at the start
 
 
