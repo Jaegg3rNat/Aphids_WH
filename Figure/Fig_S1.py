@@ -126,7 +126,7 @@ ax9 = axes[4, 2]
 # ==========================================
 # Row 0: 0.65_cabbagedata_0_2400_V2
 # ==========================================
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.65_cabbagedata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_primarydata_0_2400_V2')
 datasets = [
     (P0_grid, 'P0 (Initial Pool / Density)', 'inferno'),
     (P3_grid, 'P3 (Probability / Density)', 'inferno'),
@@ -189,7 +189,7 @@ ax1.plot(lo, eps, '--', color='deepskyblue', label='Transcritical Bifurcation')
 # ==========================================
 # Row 1: 0.25_mixdata_0_2400_V2
 # ==========================================
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.25_mixdata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.25_hyperdata_0_2400_V2')
 datasets = [
     (P0_grid, 'P0 (Initial Pool / Density)', 'inferno'),
     (P3_grid, 'P3 (Probability / Density)', 'inferno'),
@@ -203,7 +203,7 @@ for ax, (grid_data, title, cmap_name) in zip(axes[1], datasets):
 # ==========================================
 # Row 2: 0.5_mixdata_0_2400_V2
 # ==========================================
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.5_mixdata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.5_hyperdata_0_2400_V2')
 datasets = [
     (P0_grid, 'P0 (Initial Pool / Density)', 'inferno'),
     (P3_grid, 'P3 (Probability / Density)', 'inferno'),
@@ -217,7 +217,7 @@ for ax, (grid_data, title, cmap_name) in zip(axes[2], datasets):
 # ==========================================
 # Row 3: 0.75_mixdata_0_2400_V2
 # ==========================================
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_mixdata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_hyperdata_0_2400_V2')
 datasets = [
     (P0_grid, 'P0 (Initial Pool / Density)', 'inferno'),
     (P3_grid, 'P3 (Probability / Density)', 'inferno'),
@@ -231,7 +231,7 @@ for ax, (grid_data, title, cmap_name) in zip(axes[3], datasets):
 # ==========================================
 # Row 4: 1.0_mixdata_0_2400_V2
 # ==========================================
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='1.0_mixdata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='1.0_hyperdata_0_2400_V2')
 datasets = [
     (P0_grid, 'P0 (Initial Pool / Density)', 'inferno'),
     (P3_grid, 'P3 (Probability / Density)', 'inferno'),

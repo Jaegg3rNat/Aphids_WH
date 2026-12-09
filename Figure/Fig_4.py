@@ -119,7 +119,7 @@ ax8 = axes[2, 1]
 
 
 
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_cabbagedata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_primarydata_0_2400_V2')
 
 
 
@@ -233,7 +233,7 @@ ax1.plot( lo,eps, '--',color= 'deepskyblue', label='Transcritical Bifurcation')
 
 
 
-EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_mixdata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P3_grid, P4_grid = data_to_plot(filename='0.75_hyperdata_0_2400_V2')
 print(np.unique(EPS_grid),FA_grid[-1])
 
 # ------------------------------------------
@@ -280,7 +280,7 @@ ax9.axhline(y=1, color='black', linestyle='--', lw=0.8)
 
 
 # Assuming reading from a standard HDF5 file:
-filename = '0.75_mixdata_0_2400_V2'
+filename = '0.75_hyperdata_0_2400_V2'
 path = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 with h5py.File(path, 'r') as f:
     # Specify your parameter values based on the path: eps_0.100/fa_0.0500/mean
@@ -331,7 +331,7 @@ if H_sem is not None:
   )
 #
 #
-filename = '0.75_mixdata_0_2400_V2'
+filename = '0.75_hyperdata_0_2400_V2'
 path = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 with h5py.File(path, 'r') as f:
     # Specify your parameter values based on the path: eps_0.100/fa_0.0500/mean
@@ -381,7 +381,7 @@ if H_sem is not None:
 
 #
 #
-filename = '0.75_mixdata_0_2400_V2'
+filename = '0.75_hyperdata_0_2400_V2'
 path = f'../Code/Phase_Diagram_eps_fa/{filename}.h5'
 with h5py.File(path, 'r') as f:
     # Specify your parameter values based on the path: eps_0.100/fa_0.0500/mean

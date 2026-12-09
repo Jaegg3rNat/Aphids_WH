@@ -75,7 +75,7 @@ cmap = ListedColormap(colors)
 # ---------------------------------------------------------
 # First Plot: cabbagedata_0_2400
 # ---------------------------------------------------------
-EPS_grid, FA_grid, P0_grid, P1_grid, P3_grid, P4_grid, unique_eps, unique_fa = data_to_plot('0.75_cabbagedata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P1_grid, P3_grid, P4_grid, unique_eps, unique_fa = data_to_plot('0.75_primarydata_0_2400_V2')
 print(unique_fa)
 
 probs = np.stack([P0_grid, P1_grid, P3_grid, P4_grid], axis=0)
@@ -101,7 +101,7 @@ ax1.set_ylim(eps_edges[0], eps_edges[-1])
 # ---------------------------------------------------------
 # Second Plot: mixdata_0_2400
 # ---------------------------------------------------------
-EPS_grid, FA_grid, P0_grid, P1_grid, P3_grid, P4_grid, unique_eps, unique_fa = data_to_plot('0.75_mixdata_0_2400_V2')
+EPS_grid, FA_grid, P0_grid, P1_grid, P3_grid, P4_grid, unique_eps, unique_fa = data_to_plot('0.75_hyperdata_0_2400_V2')
 print(unique_fa)
 
 probs = np.stack([P0_grid, P1_grid, P3_grid, P4_grid], axis=0)

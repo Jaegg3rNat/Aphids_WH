@@ -91,10 +91,10 @@ The default configuration runs **2,000 simulations per parameter combination**.
 The main simulation parameters are:
 
 | Parameter | Default value | Description |
-|:---|:---|:---|
-| `--kappa` | 0.75 | Hyperparasitism-related model parameter |
-| `--runs` | 2000 | Number of stochastic simulation runs |
-| `model` | `mix` | Model configuration |
+|:---|:--------------|:---|
+| `--kappa` | 0.75          | Hyperparasitism-related model parameter |
+| `--runs` | 2000          | Number of stochastic simulation runs |
+| `model` | `hyper`           | Model configuration |
 
 - The default values can be modified directly in the simulation script.
 
@@ -104,7 +104,7 @@ The main simulation parameters are:
 
 Two model configurations are available:
 
-**1. `model = mix` (default)**
+**1. `model = hyper` (default)**
 
 This configuration establishes the initial conditions for the variables:
 
@@ -114,7 +114,7 @@ $
 
 These initial conditions are taken from Table S3 of the Supplementary Material.
 
-**2. `model = cabbage`**
+**2. `model = primary`**
 
 This configuration establishes the initial conditions for simulations without hyperparasitoids (no-hypers environment).
 
@@ -183,14 +183,14 @@ To generate the figures, specify the path to the corresponding `.h5` files in th
 
 ### Figure Scripts and Required Simulation Data
 
-| Script | Required simulation data |
-|:---|:---|
-| `Fig_S1.py` | `model = cabbage`, `kappa = 0`; and `model = mix`, `kappa = 0.25, 0.5, 0.75, 1` |
-| `Fig_S3.py` | No input files required. Generates the analytical solution of the model. |
-| `Fig_4.py` | `model = mix`, `kappa = 0.75`; and `model = cabbage`, `kappa = 0` |
-| `Fig_5.py` | Same simulation files required for `Fig_4.py`. |
+| Script | Required simulation data                                                          |
+|:---|:----------------------------------------------------------------------------------|
+| `Fig_S1.py` | `model = primary`, `kappa = 0`; and `model = hyper`, `kappa = 0.25, 0.5, 0.75, 1` |
+| `Fig_S3.py` | No input files required. Generates the analytical solution of the model.          |
+| `Fig_4.py` | `model = hyper`, `kappa = 0.75`; and `model = primary`, `kappa = 0`               |
+| `Fig_5.py` | Same simulation files required for `Fig_4.py`.                                    |
 
-**Note:** The `cabbage` configuration corresponds to simulations without hyperparasitoids, whereas the `mix` configuration includes hyperparasitoids.
+**Note:** The `primary` configuration corresponds to simulations without hyperparasitoids, whereas the `hyper` configuration includes hyperparasitoids.
 
 ---
 
