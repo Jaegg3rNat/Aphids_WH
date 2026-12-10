@@ -10,8 +10,6 @@ This repository contains the scripts used to generate and visualize the results 
 
 The repository includes a numerical implementation of the **Gillespie stochastic simulation algorithm**, together with scripts for reading simulation outputs and generating the figures presented in the main text and Supplementary Material.
 
-Additional notebooks exploring the analytical solutions and linear stability analysis of the model are also included in the `Code` folder.
-
 ---
 
 ## Table of Contents
@@ -21,10 +19,9 @@ Additional notebooks exploring the analytical solutions and linear stability ana
 3. [Running the Simulations](#running-the-simulations)
 4. [Simulation Output](#simulation-output)
 5. [Generating Figures](#generating-figures)
-6. [Additional Files](#additional-files)
-7. [Authorship](#authorship)
-8. [Acknowledgments](#acknowledgments)
-9. [License](#license)
+6. [Authorship](#authorship)
+7. [Acknowledgments](#acknowledgments)
+8. [License](#license)
 
 ---
 
@@ -32,34 +29,52 @@ Additional notebooks exploring the analytical solutions and linear stability ana
 
 The code was developed and tested using the following software:
 
-
-[![Python Version](https://img.shields.io/badge/Python-3.6%2B-FFD43B?logo=python&logoColor=black)](https://www.python.org/)
+[![Python Version](https://img.shields.io/badge/Python-3.11%2B-FFD43B?logo=python&logoColor=black)](https://www.python.org/)
 [![Jupyter Notebook](https://img.shields.io/badge/JupyterNotebook-7.5+-F37726?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![Wolfram Mathematica](https://img.shields.io/badge/WolframMathematica-11.0+-FF0000?logo=wolfram&logoColor=white)](https://www.wolfram.com/mathematica/)
+
 [![R Version](https://img.shields.io/badge/R-4.0%2B-276DC3?logo=r&logoColor=white)](https://www.r-project.org/)
+[![LaTeX](https://img.shields.io/badge/LaTeX-required-008080?logo=latex&logoColor=white)](https://www.latex-project.org/)
+
+**Python 3.11 or newer is required** (NumPy 2.4.4 does not support earlier versions).
+
+**A working LaTeX installation is required to generate the figures.** All four figure scripts (`Fig_4.py`, `Fig_5.py`, `Fig_S1.py`, `Fig_S3.py`) set `usetex=True` in Matplotlib, so they need:
+
+- a LaTeX distribution (e.g. TeX Live, MiKTeX or MacTeX) available on your `PATH`, and
+- the `cm-super` fonts. Without them the scripts fail with a missing `type1ec.sty` error.
+
+For example, on Debian/Ubuntu:
+
+```bash
+sudo apt-get install texlive-latex-base texlive-latex-extra texlive-fonts-recommended cm-super dvipng
+```
+
+The Gillespie simulations (`gillespie_4.3.py`) do not require LaTeX.
+
+The LaTeX installation is otional and can be ignored by deleting the lines in the figures scripts that set `usetex=True` (or by setting `usetex=False`).
 
 ### Python Dependencies
 
 The following Python packages are required:
 
-
 [![UTF-8](https://img.shields.io/badge/UTF--8-100000?logo=unicode&logoColor=white)](https://www.unicode.org/standard/standard.html)
- 
 
 [![NumPy](https://img.shields.io/badge/NumPy-2.4.4-013243?logo=numpy&logoColor=white)](https://numpy.org/)
 [![SciPy](https://img.shields.io/badge/SciPy-1.17.1-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10.8-11557C?logo=matplotlib&logoColor=white)](https://matplotlib.org/)
-
+[![Numba](https://img.shields.io/badge/Numba-required-00A3E0?logo=numba&logoColor=white)](https://numba.pydata.org/)
 
 [![Tqdm](https://img.shields.io/badge/Tqdm-4.67.3-01C0F6?logo=tqdm&logoColor=white)](https://tqdm.github.io/)
 [![h5py](https://img.shields.io/badge/h5py-3.16.0-000000?logo=hdf5&logoColor=white)](https://www.h5py.org/)
 
-### Installation
+**Numba is required to run the simulations.** Without it, the full parameter sweep is far too slow (the script itself warns about this).
+
+## Installation
 
 Install the required Python packages using:
 
 ```bash
-pip install numpy==2.4.4 scipy==1.17.1 matplotlib==3.10.8 tqdm==4.67.3 h5py==3.16.0
+pip install numpy==2.4.4 scipy==1.17.1 matplotlib==3.10.8 tqdm==4.67.3 h5py==3.16.0 numba
 ```
 
 ---
@@ -80,9 +95,9 @@ python gillespie_4.3.py
 
 The script performs a complete phase-diagram sweep over the parameter space:
 
-$
+$$
 f_a \times \varepsilon
-$
+$$
 
 The default configuration runs **2,000 simulations per parameter combination**.
 
@@ -98,7 +113,7 @@ The main simulation parameters are:
 
 - The default values can be modified directly in the simulation script.
 
-- The initial values of \(f_a\) and \(\epsilon\) must be strictly positive.
+- The initial values of $f_a$ and $\varepsilon$ must be strictly positive.
 
 ### Model Configurations
 
@@ -108,9 +123,9 @@ Two model configurations are available:
 
 This configuration establishes the initial conditions for the variables:
 
-$
+$$
 A_0,\ P_0,\ H_0,\ M_0,\ I_0
-$
+$$
 
 These initial conditions are taken from Table S3 of the Supplementary Material.
 
@@ -132,7 +147,7 @@ The output filename follows the convention:
 
 ### HDF5 File Structure
 
-The output file contains one HDF5 group for each combination of \(f_a\) and \(\epsilon\).
+The output file contains one HDF5 group for each combination of $f_a$ and $\varepsilon$.
 
 Each group is identified by its corresponding parameter coordinates.
 
@@ -157,7 +172,7 @@ Each group contains the following datasets:
 | `beta_W` | `()` | `float64` | Model parameter beta_W |
 | `mean` | `(5, 500)` | `float64` | Mean population trajectories |
 | `n_runs` | `()` | `int64` | Number of simulation runs |
-| `probs` | `(4,)` | `float64` | Probability vector \(\pi\) |
+| `probs` | `(4,)` | `float64` | Probability vector $\pi$ |
 | `r` | `()` | `float64` | Model parameter r |
 | `sem` | `(5, 500)` | `float64` | Standard error of the mean |
 | `t_a` | `()` | `float64` | Model parameter t_a |
@@ -166,10 +181,9 @@ Each group contains the following datasets:
 
 The datasets `mean` and `sem` contain the mean population trajectories and their corresponding standard errors, respectively, calculated across the number of simulation runs specified by `--runs`.
 
-The dataset `probs` stores the probability vector \(\pi\), defined in the Supplementary Material, for each combination of \(f_a\) and \(\epsilon\).
+The dataset `probs` stores the probability vector $\pi$, defined in the Supplementary Material, for each combination of $f_a$ and $\varepsilon$.
 
 Thus, each HDF5 group contains the parameter values, initial conditions, probability vector, and population statistics associated with a specific point in the phase diagram.
-
 
 ---
 
@@ -179,7 +193,9 @@ The figures presented in the main text and Supplementary Material are generated 
 
 These scripts require the HDF5 output files generated by `gillespie_4.3.py`, except where otherwise specified.
 
-To generate the figures, specify the path to the corresponding `.h5` files in the figure scripts.
+> **LaTeX required.** All figure scripts use `usetex=True`; see [Software Requirements](#software-requirements) for the LaTeX and `cm-super` installation.
+
+> **Working directory.** `Fig_4.py`, `Fig_5.py` and `Fig_S1.py` must be run from the folder that contains the unzipped `Phase_Diagram_eps_fa/` directory (the simulation data). `Fig_S3.py` needs no input files and can be run from anywhere.
 
 ### Figure Scripts and Required Simulation Data
 
@@ -194,22 +210,7 @@ To generate the figures, specify the path to the corresponding `.h5` files in th
 
 ---
 
-## Additional Files
-
-The `Code` folder also contains supplementary files used during the development and analysis of the model.
-
-| File | Description |
-|:---|:---|
-| `Analysis.ipynb` | Jupyter notebook used to investigate the analytical solutions and linear stability of the model. |
-| `Aphids1.nb` | Mathematica notebook used for analytical calculations and linear stability analysis. |
-| `gillespie_2.py` | Older version of the Gillespie algorithm. This implementation does not include the hyperparasitized aphid compartment \(I\). |
-
-These files are not required to run the simulations or generate the figures.
-
----
-
 ## Authorship
-
 
 | Author | ORCID |
 | :--- | :--- |
@@ -220,11 +221,12 @@ These files are not required to run the simulations or generate the figures.
 | **Nina X. Zhang** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--5002--6223-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5002-6223) |
 | **Felix J.J.A. Bianchi** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--5947--9405-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5947-9405) |
 | **Erik H. Poelman** | [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--3285--613X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0003-3285-613X) |
+
 ---
 
 ## Acknowledgments
 
-This publication is part of the project CropMix with file number NWA.1389.20.160 of the research programme Research along Routes by Consortia (NWA-ORC) in the context of the Dutch Research Agenda, which is (partly) financed by the Dutch Research Council (NWO) (https://doi.org/10.61686/OAAGG97533). NOS acknowledges funding from the Spanish Ministerio de Ciencia, Innovación y Universidades (MICIU/AEI/10.13039/501100011033) through the María de Maeztu project CEX2021-001164-M. NXZ acknowledges funding from the Swedish Research Council Formas. 
+This publication is part of the project CropMix with file number NWA.1389.20.160 of the research programme Research along Routes by Consortia (NWA-ORC) in the context of the Dutch Research Agenda, which is (partly) financed by the Dutch Research Council (NWO) (https://doi.org/10.61686/OAAGG97533). NOS acknowledges funding from the Spanish Ministerio de Ciencia, Innovación y Universidades (MICIU/AEI/10.13039/501100011033) through the María de Maeztu project CEX2021-001164-M. NXZ acknowledges funding from the Swedish Research Council Formas.
 
 ---
 
